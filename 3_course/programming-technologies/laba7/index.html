@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Библиографическая система с поиском и сохранением публикаций">
+    <title>БиблиоСфера — лабораторная работа 7</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top">
+                <span class="brand-mark" aria-hidden="true">Б</span>
+                <span><strong>БиблиоСфера</strong><small>библиографическая система</small></span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="#publications">Публикации</a>
+                <a href="#authors">Авторы</a>
+                <a href="#my-publications">Мои публикации</a>
+                <a href="#operator-tools">Оператор</a>
+                <a href="#account">Вход</a>
+            </nav>
+            <div class="current-user" id="current-user" aria-live="polite"></div>
+            <button class="text-button" id="logout-button" type="button" hidden>Выйти</button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div>
+                    <p class="eyebrow">Лабораторная работа 7 · вариант 10</p>
+                    <h1>Публикации,<br>связанные цитированием.</h1>
+                    <p class="hero-copy">Библиографический каталог для поиска научных работ и анализа авторских публикаций.</p>
+                    <a class="button button-dark" href="#publications">Открыть каталог <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <span class="node node-center">БД</span>
+                    <span class="node node-top">А</span>
+                    <span class="node node-right">П</span>
+                    <span class="node node-bottom">Ц</span>
+                    <span class="node node-left">h</span>
+                    <span class="art-caption">автор · публикация · цитата</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container account-section" id="account">
+            <div class="auth-panel" id="auth-forms">
+                <form class="auth-form" id="login-form">
+                    <div>
+                        <p class="eyebrow">С возвращением</p>
+                        <h2>Вход в систему</h2>
+                    </div>
+                    <label for="login-email">Электронная почта</label>
+                    <input id="login-email" name="email" type="email" autocomplete="username" required>
+                    <label for="login-password">Пароль</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    <button class="button button-dark" type="submit">Войти</button>
+                </form>
+                <form class="auth-form register-form" id="register-form">
+                    <div>
+                        <p class="eyebrow">Новый профиль</p>
+                        <h2>Регистрация автора</h2>
+                    </div>
+                    <label for="register-name">Имя и фамилия</label>
+                    <input id="register-name" name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required>
+                    <label for="register-email">Электронная почта</label>
+                    <input id="register-email" name="email" type="email" autocomplete="email" required>
+                    <label for="register-password">Пароль (не менее 8 символов)</label>
+                    <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                    <button class="button button-dark" type="submit">Создать профиль</button>
+                    <small class="form-hint">Первая регистрация в пустой системе создаёт учётную запись оператора.</small>
+                </form>
+            </div>
+            <div class="signed-in-panel" id="signed-in-panel" hidden>
+                <div>
+                    <p class="eyebrow">Вы вошли в систему</p>
+                    <h2 id="welcome-message"></h2>
+                    <p>Профиль сохранён в этом браузере. Вы можете добавлять публикации и управлять своими записями.</p>
+                </div>
+                <span class="signed-in-mark" aria-hidden="true">✓</span>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="container overview" aria-label="Обзор каталога">
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">В каталоге</span>
+                    <strong id="publication-count">—</strong>
+                    <span>публикаций</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Уникальные</span>
+                    <strong id="author-count">—</strong>
+                    <span>авторы</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Ссылки</span>
+                    <strong id="citation-count">—</strong>
+                    <span>цитирований в базе</span>
+                </article>
+                <article class="stat-card highlight-card">
+                    <span class="stat-label">Ваш индекс</span>
+                    <strong id="h-index">—</strong>
+                    <span>индекс Хирша</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="container catalog-section" id="publications">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Библиографический указатель</p>
+                    <h2>Публикации</h2>
+                </div>
+                <span class="result-count" id="result-count" aria-live="polite"></span>
+            </div>
+
+            <div class="filter-panel">
+                <form class="filter-form" id="filter-form">
+                    <label>
+                        <span>Название, журнал или ключевые слова</span>
+                        <input id="filter-query" name="search" type="search" placeholder="Например, графовые модели">
+                    </label>
+                    <label>
+                        <span>Автор</span>
+                        <select id="filter-author" name="author"><option value="">Все авторы</option></select>
+                    </label>
+                    <label>
+                        <span>Год</span>
+                        <select id="filter-year" name="year"><option value="">Все годы</option></select>
+                    </label>
+                    <label>
+                        <span>Сортировка</span>
+                        <select id="sort-by" name="sortBy">
+                            <option value="createdAt">Дата добавления</option>
+                            <option value="title">Название</option>
+                            <option value="author">Автор</option>
+                            <option value="year">Год публикации</option>
+                            <option value="journal">Журнал / издательство</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Порядок</span>
+                        <select id="sort-direction" name="sortDirection">
+                            <option value="desc">По убыванию</option>
+                            <option value="asc">По возрастанию</option>
+                        </select>
+                    </label>
+                    <div class="filter-actions">
+                        <button class="button button-dark" type="submit">Найти</button>
+                        <button class="button button-light" type="reset">Сбросить</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="catalog-toolbar">
+                <p id="sort-description">Сортировка: дата добавления, сначала новые</p>
+                <div id="catalog-actions"></div>
+            </div>
+            <div class="publication-list" id="publication-list" aria-live="polite"></div>
+            <p class="empty-state" id="empty-state" hidden>По заданным условиям публикации не найдены.</p>
+            <div class="pagination"><button class="button button-light" id="load-more" type="button" hidden>Показать следующие 10</button></div>
+        </section>
+
+        <section class="container feature-section" id="my-publications" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Авторский кабинет</p>
+                    <h2>Мои публикации</h2>
+                </div>
+                <button class="button button-light" id="export-bibtex" type="button">Скачать BibTeX</button>
+            </div>
+            <div class="publication-list" id="personal-publication-list"></div>
+            <p class="empty-state" id="personal-empty-state" hidden>Пока нет подтверждённых публикаций. Найдите свою работу в каталоге и отправьте заявку на авторство.</p>
+            <div class="feature-grid">
+                <section class="tool-card">
+                    <p class="eyebrow">Список литературы</p>
+                    <h2>Добавить цитирования из BibTeX</h2>
+                    <p>Выберите свою публикацию и файл с библиографическим списком. Неизвестные записи добавятся в каталог, существующие — не дублируются.</p>
+                    <form id="citation-import-form" class="app-form">
+                        <label for="citation-source">Ваша публикация</label>
+                        <select id="citation-source" name="sourceId" required></select>
+                        <label for="citation-bib-file">BibTeX файл</label>
+                        <input id="citation-bib-file" name="file" type="file" accept=".bib,.bibtex" required>
+                        <button class="button button-dark" type="submit">Импортировать список</button>
+                    </form>
+                </section>
+                <section class="tool-card">
+                    <p class="eyebrow">Проверка авторства</p>
+                    <h2>Запросы к профилю</h2>
+                    <p>Подтвердите или отклоните публикации, которые система связала с вашим именем.</p>
+                    <div class="request-list" id="author-requests"></div>
+                    <p class="empty-state compact-empty" id="author-requests-empty">Нет запросов на подтверждение.</p>
+                </section>
+            </div>
+        </section>
+
+        <section class="container feature-section" id="operator-tools" hidden>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Инструменты оператора</p>
+                    <h2>Импорт и качество каталога</h2>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <section class="tool-card">
+                    <p class="eyebrow">Пополнение каталога</p>
+                    <h2>Импортировать публикации</h2>
+                    <p>Загрузите BibTeX-файл. Записи создаются в каталоге, авторы добавляются автоматически, возможные совпадения авторства попадут на проверку.</p>
+                    <form id="bib-import-form" class="app-form">
+                        <label for="publication-bib-file">BibTeX файл</label>
+                        <input id="publication-bib-file" name="file" type="file" accept=".bib,.bibtex" required>
+                        <button class="button button-dark" type="submit">Импортировать публикации</button>
+                    </form>
+                </section>
+                <section class="tool-card">
+                    <p class="eyebrow">Дедупликация</p>
+                    <h2>Проверить повторы</h2>
+                    <p>Система группирует записи с одинаковым DOI или названием и годом. Оставьте одну версию — ссылки цитирования будут перенесены на неё.</p>
+                    <button class="button button-light" id="find-duplicates" type="button">Найти дубликаты</button>
+                    <div class="duplicate-list" id="duplicate-groups"></div>
+                    <p class="empty-state compact-empty" id="duplicates-empty">Нажмите «Найти дубликаты» для проверки каталога.</p>
+                </section>
+                <section class="tool-card">
+                    <p class="eyebrow">Управление профилями</p>
+                    <h2>Создать учётную запись автора</h2>
+                    <form id="create-user-form" class="app-form">
+                        <label for="new-user-name">Имя и фамилия</label>
+                        <input id="new-user-name" name="name" type="text" minlength="2" maxlength="100" required>
+                        <label for="new-user-email">Электронная почта</label>
+                        <input id="new-user-email" name="email" type="email" required>
+                        <label for="new-user-password">Пароль (не менее 8 символов)</label>
+                        <input id="new-user-password" name="password" type="password" minlength="8" required>
+                        <button class="button button-dark" type="submit">Создать автора</button>
+                    </form>
+                    <div class="user-list" id="user-list"></div>
+                </section>
+                <section class="tool-card">
+                    <p class="eyebrow">Заявки авторов</p>
+                    <h2>Подтверждение авторства</h2>
+                    <p>Проверьте заявки пользователей на публикации, найденные в каталоге.</p>
+                    <div class="request-list" id="operator-claims"></div>
+                    <p class="empty-state compact-empty" id="operator-claims-empty">Нет заявок.</p>
+                </section>
+            </div>
+        </section>
+
+        <section class="container authors-section" id="authors">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Профиль автора</p>
+                    <h2>Авторы каталога</h2>
+                </div>
+                <span class="section-note">Индекс Хирша рассчитывается по публикациям в базе</span>
+            </div>
+            <div class="author-list" id="author-list"></div>
+        </section>
+
+        <section class="container console-section">
+            <div class="console-card">
+                <div>
+                    <p class="eyebrow">Работа с приложением</p>
+                    <h2>Изменения сохраняются</h2>
+                    <p>Публикации и профили остаются в localStorage после перезагрузки страницы. Для проверки методов предыдущей лабораторной доступен модуль <code>BiblioLab</code> в консоли.</p>
+                </div>
+                <p class="storage-note"><span class="storage-dot" aria-hidden="true"></span>Хранилище браузера · <span id="storage-status">готово</span></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="publication-dialog" id="publication-dialog">
+        <form class="publication-form" id="publication-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">Каталог публикаций</p>
+                    <h2 id="publication-form-title">Новая публикация</h2>
+                </div>
+                <button class="dialog-close" id="close-publication-dialog" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <label for="publication-title">Название</label>
+            <input id="publication-title" name="title" type="text" maxlength="300" required>
+            <label for="publication-description">Краткое описание (до 199 символов)</label>
+            <textarea id="publication-description" name="description" maxlength="199" rows="2" required></textarea>
+            <div class="form-columns">
+                <div>
+                    <label for="publication-year">Год</label>
+                    <input id="publication-year" name="year" type="number" min="1500" max="2027" required>
+                </div>
+                <div>
+                    <label for="publication-type">Тип</label>
+                    <select id="publication-type" name="type" required>
+                        <option value="Статья">Статья</option>
+                        <option value="Обзор">Обзор</option>
+                        <option value="Монография">Монография</option>
+                        <option value="Конференция">Конференция</option>
+                    </select>
+                </div>
+            </div>
+            <label for="publication-journal">Журнал / издательство</label>
+            <input id="publication-journal" name="journal" type="text" required>
+            <label for="publication-doi">DOI (необязательно)</label>
+            <input id="publication-doi" name="doi" type="text">
+            <label for="publication-authors">Авторы (через запятую)</label>
+            <input id="publication-authors" name="authors" type="text" required>
+            <label for="publication-keywords">Ключевые слова (через запятую)</label>
+            <input id="publication-keywords" name="keywords" type="text">
+            <label for="publication-citations">Цитирует ID публикаций (через запятую)</label>
+            <input id="publication-citations" name="citedPublicationIds" type="text" placeholder="Например, pub-02, pub-05">
+            <div class="dialog-actions">
+                <button class="button button-light" id="cancel-publication" type="button">Отмена</button>
+                <button class="button button-dark" type="submit">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>БиблиоСфера <span class="footer-divider">/</span> учебный проект</span>
+            <span>Публикации и профили сохраняются в localStorage</span>
+        </div>
+    </footer>
+</body>
+</html>

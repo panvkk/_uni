@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Демонстрационная библиографическая система для лабораторной работы 6">
+    <title>БиблиоСфера — библиографическая система</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script src="console-tests.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top">
+                <span class="brand-mark" aria-hidden="true">Б</span>
+                <span><strong>БиблиоСфера</strong><small>библиографическая система</small></span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="#publications">Публикации</a>
+                <a href="#authors">Авторы</a>
+                <a href="#console-help">Демонстрация</a>
+            </nav>
+            <div class="current-user" id="current-user" aria-live="polite"></div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div>
+                    <p class="eyebrow">Лабораторная работа 6 · вариант 10</p>
+                    <h1>Публикации,<br>связанные цитированием.</h1>
+                    <p class="hero-copy">Библиографический каталог для поиска научных работ и анализа авторских публикаций.</p>
+                    <a class="button button-dark" href="#publications">Открыть каталог <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <span class="node node-center">БД</span>
+                    <span class="node node-top">А</span>
+                    <span class="node node-right">П</span>
+                    <span class="node node-bottom">Ц</span>
+                    <span class="node node-left">h</span>
+                    <span class="art-caption">автор · публикация · цитата</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container overview" aria-label="Обзор каталога">
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">В каталоге</span>
+                    <strong id="publication-count">—</strong>
+                    <span>публикаций</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Уникальные</span>
+                    <strong id="author-count">—</strong>
+                    <span>авторы</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Ссылки</span>
+                    <strong id="citation-count">—</strong>
+                    <span>цитирований в базе</span>
+                </article>
+                <article class="stat-card highlight-card">
+                    <span class="stat-label">Ваш индекс</span>
+                    <strong id="h-index">—</strong>
+                    <span>индекс Хирша</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="container catalog-section" id="publications">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Библиографический указатель</p>
+                    <h2>Публикации</h2>
+                </div>
+                <span class="result-count" id="result-count" aria-live="polite"></span>
+            </div>
+
+            <div class="filter-panel">
+                <div class="filter-intro">
+                    <span class="filter-icon" aria-hidden="true">⌕</span>
+                    <div><strong>Найти публикацию</strong><small>Фильтры доступны через API в консоли браузера</small></div>
+                </div>
+                <label>
+                    <span>Название / ключевые слова</span>
+                    <input id="filter-query" type="search" placeholder="Например, графовые модели" readonly>
+                </label>
+                <label>
+                    <span>Автор</span>
+                    <select id="filter-author" disabled><option value="">Все авторы</option></select>
+                </label>
+                <label>
+                    <span>Год</span>
+                    <select id="filter-year" disabled><option value="">Все годы</option></select>
+                </label>
+            </div>
+
+            <div class="catalog-toolbar">
+                <p id="sort-description">Сортировка: дата добавления, сначала новые</p>
+                <div id="catalog-actions"></div>
+            </div>
+            <div class="publication-list" id="publication-list" aria-live="polite"></div>
+            <p class="empty-state" id="empty-state" hidden>По заданным условиям публикации не найдены.</p>
+        </section>
+
+        <section class="container authors-section" id="authors">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Профиль автора</p>
+                    <h2>Авторы каталога</h2>
+                </div>
+                <span class="section-note">Индекс Хирша рассчитывается по публикациям в базе</span>
+            </div>
+            <div class="author-list" id="author-list"></div>
+        </section>
+
+        <section class="container console-section" id="console-help">
+            <div class="console-card">
+                <div>
+                    <p class="eyebrow">Проверка методов</p>
+                    <h2>Управление через консоль</h2>
+                    <p>Откройте DevTools → Console. Вызовите <code>BiblioLabTests.run()</code>, чтобы проверить методы с корректными и ошибочными данными; результаты теста появятся в консоли. Методы приложения доступны через <code>BiblioLab</code>.</p>
+                </div>
+                <pre><code>BiblioLab.getObjs(0, 5)
+BiblioLab.getObjs(0, 10, { author: 'Алексей Морозов' })
+BiblioLab.addObj({ id: 'pub-21', description: 'Новая статья', createdAt: new Date(), author: 'Иван Иванов', title: 'Новая статья', year: 2026, type: 'Статья', journal: 'Научный журнал', doi: '', authors: ['Иван Иванов'], keywords: [], citedPublicationIds: [] })
+BiblioLab.editObj('pub-21', { title: 'Уточнённое название' })
+BiblioLab.removeObj('pub-21')</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>БиблиоСфера <span class="footer-divider">/</span> учебный проект</span>
+            <span>Данные хранятся в памяти текущей страницы</span>
+        </div>
+    </footer>
+</body>
+</html>
