@@ -170,12 +170,6 @@ fun CalculatorScreen(
                     Switch(checked = uiState.negative, onCheckedChange = null)
                 }
 
-                Text(
-                    text = stringResource(R.string.calculator_units_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

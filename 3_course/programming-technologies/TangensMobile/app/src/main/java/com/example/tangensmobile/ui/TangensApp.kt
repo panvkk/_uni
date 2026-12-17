@@ -130,7 +130,7 @@ fun TangensApp() {
             composable(AppDestination.Calculator.route) {
                 CalculatorScreen(
                     onSwipeLeft = { navigateTo(AppDestination.Theory) },
-                    onSwipeRight = { navigateTo(AppDestination.Graph) }
+                    onSwipeRight = {}
                 )
             }
             composable(AppDestination.Theory.route) {
@@ -140,7 +140,10 @@ fun TangensApp() {
                 )
             }
             composable(AppDestination.Graph.route) {
-                GraphScreen()
+                GraphScreen(
+                    onSwipeLeft = {},
+                    onSwipeRight = { navigateTo(AppDestination.Theory) }
+                )
             }
         }
     }

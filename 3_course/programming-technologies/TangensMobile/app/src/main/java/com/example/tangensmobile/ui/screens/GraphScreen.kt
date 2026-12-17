@@ -63,15 +63,24 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tangensmobile.R
 import com.example.tangensmobile.common.Constants
 import com.example.tangensmobile.domain.formatNumber
+import com.example.tangensmobile.ui.components.rememberHorizontalSwipeModifier
 import com.example.tangensmobile.ui.theme.circle
 import com.example.tangensmobile.ui.theme.pill
 import com.example.tangensmobile.ui.viewmodel.GraphViewModel
 import kotlin.math.tan
 
 @Composable
-fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
+fun GraphScreen(
+    onSwipeLeft: () -> Unit,
+    onSwipeRight: () -> Unit,
+    viewModel: GraphViewModel = viewModel()
+) {
     val colors = MaterialTheme.colorScheme
     val uiState = viewModel.uiState
+    val swipeModifier = rememberHorizontalSwipeModifier(
+        onSwipeLeft = onSwipeLeft,
+        onSwipeRight = onSwipeRight
+    )
     LaunchedEffect(Unit) { viewModel.revealCurve() }
 
     val curveProgress by animateFloatAsState(
@@ -152,7 +161,12 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
             ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.screen_spacing))
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(swipeModifier)
+        ) {
             Box(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.graph_header_icon_container_size))
@@ -374,6 +388,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(swipeModifier)
                         .padding(
                             horizontal = dimensionResource(R.dimen.graph_legend_horizontal_padding),
                             vertical = dimensionResource(R.dimen.graph_legend_vertical_padding)
@@ -413,7 +428,9 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
         Card(
             shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(swipeModifier)
         ) {
             Column(
                 modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
@@ -485,6 +502,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .then(swipeModifier)
                 .clip(MaterialTheme.shapes.large)
                 .background(colors.secondaryContainer.copy(alpha = Constants.ALPHA_TONAL_CONTAINER))
                 .padding(dimensionResource(R.dimen.info_padding)),

@@ -76,9 +76,7 @@ fun TheoryScreen(
     )
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .then(swipeModifier),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             start = dimensionResource(R.dimen.theory_list_horizontal_padding),
             end = dimensionResource(R.dimen.theory_list_horizontal_padding),
@@ -100,6 +98,7 @@ fun TheoryScreen(
                 horizontalArrangement = Arrangement.Start,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .then(swipeModifier)
                     .padding(
                         horizontal = dimensionResource(R.dimen.theory_header_horizontal_padding),
                         vertical = dimensionResource(R.dimen.theory_header_vertical_padding)
@@ -117,7 +116,8 @@ fun TheoryScreen(
             ExpandableInfoCard(
                 item = item,
                 expanded = index == uiState.expandedIndex,
-                onToggle = { viewModel.onItemToggle(index) }
+                onToggle = { viewModel.onItemToggle(index) },
+                swipeModifier = swipeModifier
             )
         }
     }
@@ -127,7 +127,8 @@ fun TheoryScreen(
 private fun ExpandableInfoCard(
     item: TheoryItem,
     expanded: Boolean,
-    onToggle: () -> Unit
+    onToggle: () -> Unit,
+    swipeModifier: Modifier
 ) {
     val colors = MaterialTheme.colorScheme
     val icon = when (item.icon) {
@@ -161,6 +162,7 @@ private fun ExpandableInfoCard(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize()
+            .then(swipeModifier)
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.info_padding))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
