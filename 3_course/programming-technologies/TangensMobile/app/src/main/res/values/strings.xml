@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Тангенс</string>
+
+    <string name="nav_calculator">Калькулятор</string>
+    <string name="nav_theory">Справочник</string>
+    <string name="nav_graph">График</string>
+
+    <string name="angle_degrees_format">%1$s°</string>
+    <string name="angle_radians_format">%1$s рад</string>
+    <string name="angle_conversion_degrees_format">%1$s° = %2$s рад</string>
+    <string name="angle_conversion_radians_format">%1$s рад = %2$s°</string>
+
+    <string name="calculator_title">Калькулятор тангенса</string>
+    <string name="calculator_formula">tg(x)</string>
+    <string name="calculator_subtitle">Вычислите тангенс угла в градусах или радианах</string>
+    <string name="calculator_swipe_hint">Свайп влево или вправо переключает экраны</string>
+    <string name="calculator_input_label">Значение угла</string>
+    <string name="calculator_input_placeholder">Например, 45</string>
+    <string name="calculator_domain_hint">Область определения: 0 &lt; x &lt; 90°</string>
+    <string name="calculator_units_label">Единицы измерения</string>
+    <string name="calculator_detailed_label">Подробный расчёт</string>
+    <string name="calculator_detailed_hint">Показывать sin, cos и перевод угла</string>
+    <string name="calculator_calculate">Вычислить</string>
+    <string name="calculator_reset">Сброс</string>
+    <string name="calculator_error_title">Ошибка вычисления</string>
+    <string name="calculator_result_title">Результат</string>
+    <string name="calculator_tg_expression">tg(%1$s) =</string>
+    <string name="calculator_angle_detail">Угол</string>
+    <string name="calculator_sin_detail">sin(x)</string>
+    <string name="calculator_cos_detail">cos(x)</string>
+    <string name="calculator_tan_detail">tg(x) = sin(x) / cos(x)</string>
+    <string name="calculator_ratio_format">%1$s / %2$s</string>
+    <string name="calculator_detailed_off_hint">Включите «Подробный расчёт», чтобы увидеть sin, cos и перевод угла.</string>
+    <string name="calculator_info_title">Что проверяет калькулятор</string>
+    <string name="calculator_info_body">• 0 и отрицательные числа недопустимы;\n• при 90° (π/2 рад) cos(x) = 0, поэтому возникает деление на ноль;\n• допустимый диапазон: 0 &lt; x &lt; 90° (0 &lt; x &lt; π/2 рад).</string>
+
+    <string name="theory_title">Справочник</string>
+    <string name="theory_swipe_hint">свайп — экраны</string>
+    <string name="theory_expand">Развернуть</string>
+    <string name="theory_collapse">Свернуть</string>
+
+    <string name="ant_content_description">Муравей с синим узелком на палке, который смотрит вдаль</string>
+    <string name="ant_zoom_hint">Два пальца — масштаб, двойное касание — сброс</string>
+    <string name="ant_zoom_badge_format">%1$.1f×</string>
+    <string name="ant_reset_zoom">Сбросить масштаб</string>
+
+    <string name="graph_title">График тангенса</string>
+    <string name="graph_subtitle">Потяните пальцем по графику — маркер покажет tg(x)</string>
+    <string name="graph_legend_tg">tg(x)</string>
+    <string name="graph_legend_asymptotes">асимптоты x = ±90°</string>
+    <string name="graph_point_title">Выбранная точка</string>
+    <string name="graph_reset_angle">45°</string>
+    <string name="graph_angle_label">Угол x</string>
+    <string name="graph_tg_label">tg(x)</string>
+    <string name="graph_sin_label">sin(x)</string>
+    <string name="graph_cos_label">cos(x)</string>
+    <string name="graph_info_title">Как читать график</string>
+    <string name="graph_info_body">На интервале (−90°; 90°) тангенс монотонно растёт от −∞ до +∞. Коснитесь графика или проведите по нему пальцем: маркер перейдёт в выбранный угол, а значение tg(x) появится в карточке выше. В точках ±90° функция не определена — там проходят асимптоты.</string>
+</resources>
