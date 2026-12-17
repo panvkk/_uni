@@ -41,7 +41,7 @@ import com.example.tangensmobile.common.Constants
 import com.example.tangensmobile.ui.theme.HintBackground
 
 @Composable
-fun ZoomableAntImage(
+fun ZoomableImage(
     modifier: Modifier = Modifier
 ) {
     var scale by remember { mutableStateOf(Constants.MIN_ZOOM_SCALE) }
@@ -72,7 +72,7 @@ fun ZoomableAntImage(
             .onSizeChanged { containerSize = it }
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ant_wanderer),
+            painter = painterResource(id = R.drawable.refrigerator),
             contentDescription = stringResource(R.string.ant_content_description),
             contentScale = ContentScale.Fit,
             modifier = Modifier

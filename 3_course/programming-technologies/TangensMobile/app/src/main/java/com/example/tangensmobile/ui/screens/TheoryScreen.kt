@@ -10,7 +10,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
@@ -58,7 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tangensmobile.R
 import com.example.tangensmobile.common.Constants
-import com.example.tangensmobile.ui.components.ZoomableAntImage
+import com.example.tangensmobile.ui.components.ZoomableImage
 import com.example.tangensmobile.ui.components.rememberHorizontalSwipeModifier
 import com.example.tangensmobile.ui.model.TheoryIcon
 import com.example.tangensmobile.ui.model.TheoryItem
@@ -75,71 +74,67 @@ fun TheoryScreen(
         onSwipeLeft = onSwipeLeft,
         onSwipeRight = onSwipeRight
     )
-    val scrollState = rememberScrollState()
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        ZoomableAntImage(
-            modifier = Modifier
-                .fillMaxWidth()
-                .scrollable(scrollState, orientation = Orientation.Vertical)
-                .height(dimensionResource(R.dimen.theory_image_height))
-                .padding(
-                    horizontal = dimensionResource(R.dimen.theory_image_horizontal_padding),
-                    vertical = dimensionResource(R.dimen.theory_image_vertical_padding)
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(swipeModifier),
+        contentPadding = PaddingValues(
+            start = dimensionResource(R.dimen.theory_list_horizontal_padding),
+            end = dimensionResource(R.dimen.theory_list_horizontal_padding),
+            top = dimensionResource(R.dimen.theory_list_top_padding),
+            bottom = dimensionResource(R.dimen.theory_list_bottom_padding)
+        ),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.section_spacing))
+    ) {
+        item {
+            ZoomableImage(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.theory_image_height))
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.theory_image_horizontal_padding),
+                        vertical = dimensionResource(R.dimen.theory_image_vertical_padding)
+                    )
+            )
+        }
+        item {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.theory_header_horizontal_padding),
+                        vertical = dimensionResource(R.dimen.theory_header_vertical_padding)
+                    )
+            ) {
+                Text(
+                    text = stringResource(R.string.theory_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
                 )
-        )
-
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .then(swipeModifier),
-            contentPadding = PaddingValues(
-                start = dimensionResource(R.dimen.theory_list_horizontal_padding),
-                end = dimensionResource(R.dimen.theory_list_horizontal_padding),
-                top = dimensionResource(R.dimen.theory_list_top_padding),
-                bottom = dimensionResource(R.dimen.theory_list_bottom_padding)
-            ),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.section_spacing))
-        ) {
-            item {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = dimensionResource(R.dimen.theory_header_horizontal_padding),
-                            vertical = dimensionResource(R.dimen.theory_header_vertical_padding)
-                        )
-                ) {
-                    Text(
-                        text = stringResource(R.string.theory_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Icon(
-                        imageVector = Icons.Rounded.TouchApp,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(dimensionResource(R.dimen.header_hint_icon_size))
-                    )
-                    Spacer(Modifier.width(dimensionResource(R.dimen.header_icon_spacing)))
-                    Text(
-                        text = stringResource(R.string.theory_swipe_hint),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            itemsIndexed(uiState.items) { index, item ->
-                ExpandableInfoCard(
-                    item = item,
-                    expanded = index == uiState.expandedIndex,
-                    onToggle = { viewModel.onItemToggle(index) }
+                Icon(
+                    imageVector = Icons.Rounded.TouchApp,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(dimensionResource(R.dimen.header_hint_icon_size))
+                )
+                Spacer(Modifier.width(dimensionResource(R.dimen.header_icon_spacing)))
+                Text(
+                    text = stringResource(R.string.theory_swipe_hint),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+
+        itemsIndexed(uiState.items) { index, item ->
+            ExpandableInfoCard(
+                item = item,
+                expanded = index == uiState.expandedIndex,
+                onToggle = { viewModel.onItemToggle(index) }
+            )
         }
     }
 }
@@ -181,7 +176,7 @@ private fun ExpandableInfoCard(
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
         modifier = Modifier
             .fillMaxWidth()
-            .animateContentSize(animationSpec = tween(durationMillis = Constants.CARD_ANIMATION_MS))
+            .animateContentSize()
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.info_padding))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
