@@ -77,10 +77,7 @@ fun GraphScreen(
 ) {
     val colors = MaterialTheme.colorScheme
     val uiState = viewModel.uiState
-    val swipeModifier = rememberHorizontalSwipeModifier(
-        onSwipeLeft = onSwipeLeft,
-        onSwipeRight = onSwipeRight
-    )
+
     LaunchedEffect(Unit) { viewModel.revealCurve() }
 
     val curveProgress by animateFloatAsState(
@@ -165,7 +162,10 @@ fun GraphScreen(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .then(swipeModifier)
+                .rememberHorizontalSwipeModifier(
+                    onSwipeLeft = onSwipeLeft,
+                    onSwipeRight = onSwipeRight
+                )
         ) {
             Box(
                 modifier = Modifier
@@ -388,7 +388,10 @@ fun GraphScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(swipeModifier)
+                        .rememberHorizontalSwipeModifier(
+                            onSwipeLeft = onSwipeLeft,
+                            onSwipeRight = onSwipeRight
+                        )
                         .padding(
                             horizontal = dimensionResource(R.dimen.graph_legend_horizontal_padding),
                             vertical = dimensionResource(R.dimen.graph_legend_vertical_padding)
@@ -430,7 +433,10 @@ fun GraphScreen(
             colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
             modifier = Modifier
                 .fillMaxWidth()
-                .then(swipeModifier)
+                .rememberHorizontalSwipeModifier(
+                    onSwipeLeft = onSwipeLeft,
+                    onSwipeRight = onSwipeRight
+                )
         ) {
             Column(
                 modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
@@ -502,7 +508,10 @@ fun GraphScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(swipeModifier)
+                .rememberHorizontalSwipeModifier(
+                    onSwipeLeft = onSwipeLeft,
+                    onSwipeRight = onSwipeRight
+                )
                 .clip(MaterialTheme.shapes.large)
                 .background(colors.secondaryContainer.copy(alpha = Constants.ALPHA_TONAL_CONTAINER))
                 .padding(dimensionResource(R.dimen.info_padding)),

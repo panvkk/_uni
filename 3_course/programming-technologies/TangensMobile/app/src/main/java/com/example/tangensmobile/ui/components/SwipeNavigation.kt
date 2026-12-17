@@ -13,7 +13,7 @@ import com.example.tangensmobile.R
 import com.example.tangensmobile.common.Constants
 
 @Composable
-fun rememberHorizontalSwipeModifier(
+fun Modifier.rememberHorizontalSwipeModifier(
     onSwipeLeft: () -> Unit,
     onSwipeRight: () -> Unit,
     threshold: Dp? = null
@@ -23,7 +23,7 @@ fun rememberHorizontalSwipeModifier(
     val resolvedThreshold = threshold ?: dimensionResource(R.dimen.swipe_threshold)
     val thresholdPx = with(LocalDensity.current) { resolvedThreshold.toPx() }
 
-    return Modifier.pointerInput(thresholdPx) {
+    return this.pointerInput(thresholdPx) {
         var totalDrag = Constants.ZERO_FLOAT
         detectHorizontalDragGestures(
             onDragStart = { totalDrag = Constants.ZERO_FLOAT },

@@ -83,11 +83,6 @@ fun CalculatorScreen(
     val result = uiState.result
     val errorMessage = (result as? CalculationResult.Error)?.message
 
-    val swipeModifier = rememberHorizontalSwipeModifier(
-        onSwipeLeft = onSwipeLeft,
-        onSwipeRight = onSwipeRight
-    )
-
     fun calculate() {
         viewModel.calculate()
         focusManager.clearFocus()
@@ -101,7 +96,10 @@ fun CalculatorScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .then(swipeModifier)
+            .rememberHorizontalSwipeModifier(
+                onSwipeLeft = onSwipeLeft,
+                onSwipeRight = onSwipeRight
+            )
             .verticalScroll(rememberScrollState())
             .padding(
                 horizontal = dimensionResource(R.dimen.screen_horizontal_padding),

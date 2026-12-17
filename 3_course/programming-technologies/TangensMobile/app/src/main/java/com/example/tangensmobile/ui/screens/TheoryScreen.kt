@@ -70,10 +70,6 @@ fun TheoryScreen(
     viewModel: TheoryViewModel = viewModel()
 ) {
     val uiState = viewModel.uiState
-    val swipeModifier = rememberHorizontalSwipeModifier(
-        onSwipeLeft = onSwipeLeft,
-        onSwipeRight = onSwipeRight
-    )
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -98,7 +94,10 @@ fun TheoryScreen(
                 horizontalArrangement = Arrangement.Start,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(swipeModifier)
+                    .rememberHorizontalSwipeModifier(
+                        onSwipeLeft = onSwipeLeft,
+                        onSwipeRight = onSwipeRight
+                    )
                     .padding(
                         horizontal = dimensionResource(R.dimen.theory_header_horizontal_padding),
                         vertical = dimensionResource(R.dimen.theory_header_vertical_padding)
@@ -117,7 +116,10 @@ fun TheoryScreen(
                 item = item,
                 expanded = index == uiState.expandedIndex,
                 onToggle = { viewModel.onItemToggle(index) },
-                swipeModifier = swipeModifier
+                modifier = Modifier.rememberHorizontalSwipeModifier(
+                    onSwipeLeft = onSwipeLeft,
+                    onSwipeRight = onSwipeRight
+                )
             )
         }
     }
@@ -128,7 +130,7 @@ private fun ExpandableInfoCard(
     item: TheoryItem,
     expanded: Boolean,
     onToggle: () -> Unit,
-    swipeModifier: Modifier
+    modifier: Modifier
 ) {
     val colors = MaterialTheme.colorScheme
     val icon = when (item.icon) {
@@ -159,10 +161,9 @@ private fun ExpandableInfoCard(
         shape = MaterialTheme.shapes.theoryCard,
         colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateContentSize()
-            .then(swipeModifier)
     ) {
         Column(modifier = Modifier.padding(dimensionResource(R.dimen.info_padding))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
