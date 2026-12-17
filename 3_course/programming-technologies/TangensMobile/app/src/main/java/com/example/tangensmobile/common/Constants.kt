@@ -12,10 +12,8 @@ object Constants {
     const val INPUT_DOT = '.'
     const val INPUT_COMMA = ','
     const val INPUT_MINUS = '-'
-    const val INPUT_PLUS = '+'
 
-    const val MIN_ANGLE_VALUE = 0.0
-    const val MAX_ANGLE_DEGREES = 90.0
+    val MIN_ANGLE_RADIANS: Double = -PI / 2.0
     val MAX_ANGLE_RADIANS: Double = PI / 2.0
     const val ANGLE_EPSILON = 1e-9
     const val COS_EPSILON = 1e-12
@@ -45,7 +43,7 @@ object Constants {
     const val GRAPH_Y_SPAN = GRAPH_Y_RANGE * 2f
     const val GRAPH_CURVE_START_DEG = -89.6f
     const val GRAPH_CURVE_SWEEP_DEG = 179.2f
-    const val GRAPH_MIN_SELECTION = 1f
+    const val GRAPH_MIN_SELECTION = -89f
     const val GRAPH_MAX_SELECTION = 89f
     const val GRAPH_CURVE_STEP_DEG = 0.35f
     const val GRAPH_GRID_STEP_DEG = 15
@@ -79,8 +77,6 @@ object Constants {
     const val ZOOM_EPSILON = 0.05f
     const val ZOOM_OFFSET_DIVISOR = 2f
     const val ALPHA_HINT_BACKGROUND = 0.62f
-
-    const val PILL_CORNER_PERCENT = 50
 
     const val NAV_ENTER_FADE_MS = 250
     const val NAV_ENTER_SLIDE_MS = 260

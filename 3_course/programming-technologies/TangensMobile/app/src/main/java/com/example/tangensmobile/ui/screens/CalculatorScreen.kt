@@ -23,8 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -46,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -69,6 +68,8 @@ import com.example.tangensmobile.domain.AngleUnit
 import com.example.tangensmobile.domain.formatNumber
 import com.example.tangensmobile.ui.components.rememberHorizontalSwipeModifier
 import com.example.tangensmobile.ui.model.CalculationResult
+import com.example.tangensmobile.ui.theme.circle
+import com.example.tangensmobile.ui.theme.header
 import com.example.tangensmobile.ui.viewmodel.CalculatorViewModel
 
 @Composable
@@ -111,7 +112,7 @@ fun CalculatorScreen(
         CalculatorHeader()
 
         Card(
-            shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+            shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -136,14 +137,8 @@ fun CalculatorScreen(
                         )
                     },
                     isError = errorMessage != null,
-                    supportingText = {
-                        Text(
-                            text = errorMessage ?: stringResource(R.string.calculator_domain_hint),
-                            fontWeight = if (errorMessage != null) FontWeight.Medium else FontWeight.Normal
-                        )
-                    },
                     singleLine = true,
-                    shape = RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius)),
+                    shape = MaterialTheme.shapes.medium,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Decimal,
                         imeAction = ImeAction.Done
@@ -153,6 +148,27 @@ fun CalculatorScreen(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(MaterialTheme.shapes.small)
+                        .toggleable(
+                            value = uiState.negative,
+                            role = Role.Switch,
+                            onValueChange = viewModel::onSignChange
+                        )
+                        .padding(vertical = dimensionResource(R.dimen.toggle_vertical_padding))
+                ) {
+                    Text(
+                        text = stringResource(R.string.calculator_negative_angle),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(checked = uiState.negative, onCheckedChange = null)
+                }
 
                 Text(
                     text = stringResource(R.string.calculator_units_label),
@@ -180,7 +196,7 @@ fun CalculatorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(dimensionResource(R.dimen.toggle_corner_radius)))
+                        .clip(MaterialTheme.shapes.small)
                         .toggleable(
                             value = uiState.detailed,
                             role = Role.Checkbox,
@@ -210,7 +226,7 @@ fun CalculatorScreen(
                 ) {
                     Button(
                         onClick = { calculate() },
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius)),
+                        shape = MaterialTheme.shapes.medium,
                         modifier = Modifier
                             .weight(1f)
                             .height(dimensionResource(R.dimen.button_height))
@@ -223,13 +239,14 @@ fun CalculatorScreen(
                         Spacer(Modifier.width(dimensionResource(R.dimen.button_icon_spacing)))
                         Text(
                             text = stringResource(R.string.calculator_calculate),
+                            maxLines = 1,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
 
                     OutlinedButton(
                         onClick = { reset() },
-                        shape = RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius)),
+                        shape = MaterialTheme.shapes.medium,
                         modifier = Modifier.height(dimensionResource(R.dimen.button_height))
                     ) {
                         Icon(
@@ -266,7 +283,7 @@ private fun CalculatorHeader() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.header_corner_radius)))
+            .clip(MaterialTheme.shapes.header)
             .background(colors.primary)
             .padding(dimensionResource(R.dimen.header_padding))
     ) {
@@ -275,7 +292,7 @@ private fun CalculatorHeader() {
                 Box(
                     modifier = Modifier
                         .size(dimensionResource(R.dimen.header_icon_container_size))
-                        .clip(CircleShape)
+                        .clip(MaterialTheme.shapes.circle)
                         .background(Color.White.copy(alpha = Constants.ALPHA_HEADER_ICON_BG)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -304,21 +321,6 @@ private fun CalculatorHeader() {
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onPrimary.copy(alpha = Constants.ALPHA_SUBTITLE)
             )
-            Spacer(Modifier.height(dimensionResource(R.dimen.header_text_spacing)))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Rounded.TouchApp,
-                    contentDescription = null,
-                    tint = colors.onPrimary.copy(alpha = Constants.ALPHA_HINT_TEXT),
-                    modifier = Modifier.size(dimensionResource(R.dimen.header_hint_icon_size))
-                )
-                Spacer(Modifier.width(dimensionResource(R.dimen.header_hint_spacing)))
-                Text(
-                    text = stringResource(R.string.calculator_swipe_hint),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.onPrimary.copy(alpha = Constants.ALPHA_HINT_TEXT)
-                )
-            }
         }
     }
 }
@@ -347,12 +349,12 @@ private fun UnitOption(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius)))
+            .clip(MaterialTheme.shapes.medium)
             .background(containerColor)
             .border(
                 dimensionResource(R.dimen.unit_border_width),
                 borderColor,
-                RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius))
+                MaterialTheme.shapes.medium
             )
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(
@@ -362,18 +364,11 @@ private fun UnitOption(
     ) {
         RadioButton(selected = selected, onClick = null)
         Spacer(Modifier.width(dimensionResource(R.dimen.unit_radio_spacing)))
-        Column {
-            Text(
-                text = option.label,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
-            )
-            Text(
-                text = option.symbol,
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.onSurfaceVariant
-            )
-        }
+        Text(
+            text = option.label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+        )
     }
 }
 
@@ -381,7 +376,7 @@ private fun UnitOption(
 private fun ErrorResultCard(message: String) {
     val colors = MaterialTheme.colorScheme
     Card(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = colors.errorContainer),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -444,7 +439,7 @@ private fun SuccessResultCard(
     }
 
     Card(
-        shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -557,7 +552,7 @@ private fun DomainInfoCard() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.info_corner_radius)))
+            .clip(MaterialTheme.shapes.large)
             .background(colors.secondaryContainer.copy(alpha = Constants.ALPHA_TONAL_CONTAINER))
             .padding(dimensionResource(R.dimen.info_padding)),
         verticalAlignment = Alignment.Top

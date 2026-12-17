@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
@@ -65,6 +63,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tangensmobile.R
 import com.example.tangensmobile.common.Constants
 import com.example.tangensmobile.domain.formatNumber
+import com.example.tangensmobile.ui.theme.circle
+import com.example.tangensmobile.ui.theme.pill
 import com.example.tangensmobile.ui.viewmodel.GraphViewModel
 import kotlin.math.tan
 
@@ -156,7 +156,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
             Box(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.graph_header_icon_container_size))
-                    .clip(CircleShape)
+                    .clip(MaterialTheme.shapes.circle)
                     .background(colors.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
@@ -167,23 +167,16 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
                 )
             }
             Spacer(Modifier.width(dimensionResource(R.dimen.info_icon_spacing)))
-            Column {
-                Text(
-                    text = stringResource(R.string.graph_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.graph_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant
-                )
-            }
+            Text(
+                text = stringResource(R.string.graph_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurface
+            )
         }
 
         Card(
-            shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+            shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -389,7 +382,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
                     Box(
                         modifier = Modifier
                             .size(dimensionResource(R.dimen.graph_legend_dot_size))
-                            .clip(CircleShape)
+                            .clip(MaterialTheme.shapes.circle)
                             .background(colors.primary)
                     )
                     Spacer(Modifier.width(dimensionResource(R.dimen.graph_legend_spacing)))
@@ -418,7 +411,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
         }
 
         Card(
-            shape = RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)),
+            shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -436,7 +429,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
                     )
                     OutlinedButton(
                         onClick = { viewModel.resetAngle() },
-                        shape = RoundedCornerShape(Constants.PILL_CORNER_PERCENT),
+                        shape = MaterialTheme.shapes.pill,
                         contentPadding = PaddingValues(
                             horizontal = dimensionResource(R.dimen.graph_reset_horizontal_padding),
                             vertical = dimensionResource(R.dimen.graph_reset_vertical_padding)
@@ -492,7 +485,7 @@ fun GraphScreen(viewModel: GraphViewModel = viewModel()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.info_corner_radius)))
+                .clip(MaterialTheme.shapes.large)
                 .background(colors.secondaryContainer.copy(alpha = Constants.ALPHA_TONAL_CONTAINER))
                 .padding(dimensionResource(R.dimen.info_padding)),
             verticalAlignment = Alignment.Top
@@ -531,7 +524,7 @@ private fun ValueBlock(
     val colors = MaterialTheme.colorScheme
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.control_corner_radius)))
+            .clip(MaterialTheme.shapes.medium)
             .background(
                 if (highlight) {
                     colors.primaryContainer.copy(alpha = Constants.ALPHA_SELECTED_CONTAINER)

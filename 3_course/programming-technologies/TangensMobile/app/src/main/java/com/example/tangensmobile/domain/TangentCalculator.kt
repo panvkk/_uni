@@ -24,21 +24,17 @@ object TangentCalculator {
             return CalculationResult.Error(DomainStrings.INVALID_NUMBER_ERROR)
         }
 
-        if (value <= Constants.MIN_ANGLE_VALUE) {
-            return CalculationResult.Error(DomainStrings.NON_POSITIVE_ERROR)
-        }
-
         val radians = when (unit) {
             AngleUnit.DEGREES -> Math.toRadians(value)
             AngleUnit.RADIANS -> value
         }
         val degrees = Math.toDegrees(radians)
 
-        if (abs(radians - Constants.MAX_ANGLE_RADIANS) < Constants.ANGLE_EPSILON) {
+        if (abs(abs(radians) - Constants.MAX_ANGLE_RADIANS) < Constants.ANGLE_EPSILON) {
             return CalculationResult.Error(DomainStrings.DIVISION_BY_ZERO_ERROR)
         }
 
-        if (radians > Constants.MAX_ANGLE_RADIANS) {
+        if (radians < Constants.MIN_ANGLE_RADIANS || radians > Constants.MAX_ANGLE_RADIANS) {
             val message = when (unit) {
                 AngleUnit.DEGREES -> DomainStrings.DEGREES_OUT_OF_RANGE_ERROR
                 AngleUnit.RADIANS -> DomainStrings.RADIANS_OUT_OF_RANGE_ERROR

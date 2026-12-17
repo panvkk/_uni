@@ -95,8 +95,7 @@ fun TangensApp() {
             startDestination = AppDestination.Calculator.route,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .imePadding(),
+                .padding(innerPadding),
             enterTransition = {
                 val from = screenOrder[initialState.destination.route] ?: 0
                 val to = screenOrder[targetState.destination.route] ?: 0

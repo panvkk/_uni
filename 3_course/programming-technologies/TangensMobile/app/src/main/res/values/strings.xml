@@ -17,7 +17,8 @@
     <string name="calculator_swipe_hint">Свайп влево или вправо переключает экраны</string>
     <string name="calculator_input_label">Значение угла</string>
     <string name="calculator_input_placeholder">Например, 45</string>
-    <string name="calculator_domain_hint">Область определения: 0 &lt; x &lt; 90°</string>
+    <string name="calculator_negative_angle">Отрицательный угол</string>
+    <string name="calculator_domain_hint">Область определения: −90° &lt; x &lt; 90°</string>
     <string name="calculator_units_label">Единицы измерения</string>
     <string name="calculator_detailed_label">Подробный расчёт</string>
     <string name="calculator_detailed_hint">Показывать sin, cos и перевод угла</string>
@@ -33,7 +34,7 @@
     <string name="calculator_ratio_format">%1$s / %2$s</string>
     <string name="calculator_detailed_off_hint">Включите «Подробный расчёт», чтобы увидеть sin, cos и перевод угла.</string>
     <string name="calculator_info_title">Что проверяет калькулятор</string>
-    <string name="calculator_info_body">• 0 и отрицательные числа недопустимы;\n• при 90° (π/2 рад) cos(x) = 0, поэтому возникает деление на ноль;\n• допустимый диапазон: 0 &lt; x &lt; 90° (0 &lt; x &lt; π/2 рад).</string>
+    <string name="calculator_info_body">• допустимый диапазон: −90° &lt; x &lt; 90° (−π/2 &lt; x &lt; π/2 рад);\n• при x = ±90° (±π/2 рад) cos(x) = 0, поэтому возникает деление на ноль;\n• значения вне интервала (−90°; 90°) недопустимы.</string>
 
     <string name="theory_title">Справочник</string>
     <string name="theory_swipe_hint">свайп — экраны</string>

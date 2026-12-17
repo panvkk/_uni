@@ -18,12 +18,14 @@ class CalculatorViewModel : ViewModel() {
             .filter { symbol ->
                 symbol.isDigit() ||
                     symbol == Constants.INPUT_COMMA ||
-                    symbol == Constants.INPUT_DOT ||
-                    symbol == Constants.INPUT_MINUS ||
-                    symbol == Constants.INPUT_PLUS
+                    symbol == Constants.INPUT_DOT
             }
             .take(Constants.INPUT_MAX_LENGTH)
         uiState = uiState.copy(input = filtered, result = null)
+    }
+
+    fun onSignChange(negative: Boolean) {
+        uiState = uiState.copy(negative = negative, result = null)
     }
 
     fun onUnitSelect(unit: AngleUnit) {
@@ -36,12 +38,21 @@ class CalculatorViewModel : ViewModel() {
     }
 
     fun calculate() {
+        val rawInput = if (uiState.negative && uiState.input.isNotEmpty()) {
+            Constants.INPUT_MINUS + uiState.input
+        } else {
+            uiState.input
+        }
         uiState = uiState.copy(
-            result = TangentCalculator.calculate(uiState.input, uiState.unit)
+            result = TangentCalculator.calculate(rawInput, uiState.unit)
         )
     }
 
     fun reset() {
-        uiState = uiState.copy(input = Constants.EMPTY, result = null)
+        uiState = uiState.copy(
+            input = Constants.EMPTY,
+            negative = false,
+            result = null
+        )
     }
 }

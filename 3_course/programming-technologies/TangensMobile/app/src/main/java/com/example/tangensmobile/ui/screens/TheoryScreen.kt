@@ -28,8 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Functions
@@ -61,6 +59,8 @@ import com.example.tangensmobile.ui.components.ZoomableImage
 import com.example.tangensmobile.ui.components.rememberHorizontalSwipeModifier
 import com.example.tangensmobile.ui.model.TheoryIcon
 import com.example.tangensmobile.ui.model.TheoryItem
+import com.example.tangensmobile.ui.theme.circle
+import com.example.tangensmobile.ui.theme.theoryCard
 import com.example.tangensmobile.ui.viewmodel.TheoryViewModel
 
 @Composable
@@ -92,15 +92,12 @@ fun TheoryScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dimensionResource(R.dimen.theory_image_height))
-                    .padding(
-                        horizontal = dimensionResource(R.dimen.theory_image_horizontal_padding),
-                        vertical = dimensionResource(R.dimen.theory_image_vertical_padding)
-                    )
             )
         }
         item {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Start,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -112,19 +109,6 @@ fun TheoryScreen(
                     text = stringResource(R.string.theory_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(
-                    imageVector = Icons.Rounded.TouchApp,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(dimensionResource(R.dimen.header_hint_icon_size))
-                )
-                Spacer(Modifier.width(dimensionResource(R.dimen.header_icon_spacing)))
-                Text(
-                    text = stringResource(R.string.theory_swipe_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -171,7 +155,7 @@ private fun ExpandableInfoCard(
 
     Card(
         onClick = onToggle,
-        shape = RoundedCornerShape(dimensionResource(R.dimen.theory_card_corner_radius)),
+        shape = MaterialTheme.shapes.theoryCard,
         colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
         modifier = Modifier
@@ -183,7 +167,7 @@ private fun ExpandableInfoCard(
                 Box(
                     modifier = Modifier
                         .size(dimensionResource(R.dimen.theory_icon_container_size))
-                        .clip(CircleShape)
+                        .clip(MaterialTheme.shapes.circle)
                         .background(colors.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
@@ -239,7 +223,7 @@ private fun ExpandableInfoCard(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(dimensionResource(R.dimen.formula_corner_radius)))
+                            .clip(MaterialTheme.shapes.extraSmall)
                             .background(colors.primaryContainer.copy(alpha = Constants.ALPHA_TONAL_CONTAINER))
                             .padding(
                                 horizontal = dimensionResource(R.dimen.formula_horizontal_padding),

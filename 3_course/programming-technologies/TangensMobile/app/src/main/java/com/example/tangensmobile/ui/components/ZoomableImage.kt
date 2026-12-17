@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.FilledTonalIconButton
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.IntSize
 import com.example.tangensmobile.R
 import com.example.tangensmobile.common.Constants
 import com.example.tangensmobile.ui.theme.HintBackground
+import com.example.tangensmobile.ui.theme.pill
 
 @Composable
 fun ZoomableImage(
@@ -67,7 +67,7 @@ fun ZoomableImage(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.card_corner_radius)))
+            .clip(MaterialTheme.shapes.extraLarge)
             .background(Color.White)
             .onSizeChanged { containerSize = it }
     ) {
@@ -102,7 +102,7 @@ fun ZoomableImage(
         Surface(
             color = hintBackground,
             contentColor = Color.White,
-            shape = RoundedCornerShape(Constants.PILL_CORNER_PERCENT),
+            shape = MaterialTheme.shapes.pill,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(dimensionResource(R.dimen.zoom_hint_padding))
@@ -121,7 +121,7 @@ fun ZoomableImage(
             Surface(
                 color = hintBackground,
                 contentColor = Color.White,
-                shape = RoundedCornerShape(Constants.PILL_CORNER_PERCENT),
+                shape = MaterialTheme.shapes.pill,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(dimensionResource(R.dimen.zoom_badge_padding))
